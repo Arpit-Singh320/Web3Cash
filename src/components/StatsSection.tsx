@@ -3,13 +3,14 @@
 import { motion } from "motion/react";
 import CountUp from "@/components/CountUp";
 
+// format:true → divide by 1000 and show "K" suffix (e.g. 2400000 → 2.4K)
 const STATS = [
-  { value: 2400000, prefix: "$", suffix: "+", label: "Total cashback paid", decimals: 0, format: true },
-  { value: 38000, prefix: "", suffix: "+", label: "Active earners globally", decimals: 0, format: true },
-  { value: 240, prefix: "", suffix: "+", label: "Web3 projects listed", decimals: 0, format: false },
-  { value: 18, prefix: "$", suffix: "", label: "Avg reward per user acquired", decimals: 0, format: false },
-  { value: 99.2, prefix: "", suffix: "%", label: "Quest verification accuracy", decimals: 1, format: false },
-  { value: 10, prefix: "", suffix: "%", label: "Lifetime referral earnings", decimals: 0, format: false },
+  { to: 2.4,  prefix: "$", suffix: "M+", label: "Total cashback paid" },
+  { to: 38,   prefix: "",  suffix: "K+", label: "Active earners globally" },
+  { to: 240,  prefix: "",  suffix: "+",  label: "Web3 projects listed" },
+  { to: 18,   prefix: "$", suffix: "",   label: "Avg reward per user acquired" },
+  { to: 99.2, prefix: "",  suffix: "%",  label: "Quest verification accuracy" },
+  { to: 10,   prefix: "",  suffix: "%",  label: "Lifetime referral earnings" },
 ];
 
 export function StatsSection() {
@@ -60,13 +61,11 @@ export function StatsSection() {
                 {stat.prefix}
                 <CountUp
                   from={0}
-                  to={stat.format ? stat.value / 1000 : stat.value}
-                  separator=","
-                  decimals={stat.format ? 1 : stat.decimals}
+                  to={stat.to}
                   duration={2}
                   className="inline"
                 />
-                {stat.format ? "K" : ""}{stat.suffix}
+                {stat.suffix}
               </div>
               <p className="text-sm text-zinc-500 font-medium">{stat.label}</p>
             </motion.div>

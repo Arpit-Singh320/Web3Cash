@@ -222,7 +222,7 @@ export function Web3CashHero() {
           >
             <DecryptedText
               text="Complete quests. Get paid in USDC."
-              animateOn="render"
+              animateOn="view"
               speed={60}
               sequential
               revealDirection="center"

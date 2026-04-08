@@ -199,7 +199,7 @@ export function HowItWorks() {
               >
                 <SpotlightCard
                   className="rounded-2xl border border-white/8 overflow-hidden"
-                  spotlightColor="rgba(220,38,38,0.12)"
+                  spotlightColor="rgba(220, 38, 38, 0.12)"
                 >
                   <div className="p-6" style={{ background: "rgba(14,14,18,0.95)" }}>
                     <div className="flex items-center gap-2 mb-5">
