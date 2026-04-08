@@ -129,7 +129,7 @@ export function FooterSection() {
             <div className="col-span-2">
               <div className="flex items-center gap-2.5 mb-4">
                 <Image src="/logo.png" alt="Web3Cash" width={36} height={36} className="rounded-xl" />
-                <span className="text-xl font-black text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                <span className="text-xl font-black text-white" style={{ fontFamily: "'Quadrillion', sans-serif" }}>
                   Web3<span className="text-[#DC2626]">Cash</span>
                 </span>
               </div>

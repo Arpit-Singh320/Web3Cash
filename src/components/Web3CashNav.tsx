@@ -46,7 +46,7 @@ export function Web3CashNav() {
               {/* Logo */}
               <a href="#" className="flex items-center gap-2.5 mr-6 flex-shrink-0">
                 <Image src="/logo.png" alt="Web3Cash" width={32} height={32} className="rounded-lg" />
-                <span className="text-lg font-bold text-white font-['Outfit']">
+                <span className="text-lg font-bold text-white">
                   Web3<span className="text-[#DC2626]">Cash</span>
                 </span>
               </a>
@@ -155,7 +155,7 @@ export function Web3CashNav() {
             <div className="flex items-center justify-between pl-4 pr-3 py-3">
               <a href="#" className="flex items-center gap-2">
                 <Image src="/logo.png" alt="Web3Cash" width={28} height={28} className="rounded-lg" />
-                <span className="text-lg font-bold text-white font-['Outfit']">
+                <span className="text-lg font-bold text-white">
                   Web3<span className="text-[#DC2626]">Cash</span>
                 </span>
               </a>

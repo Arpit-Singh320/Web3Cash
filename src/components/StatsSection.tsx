@@ -57,7 +57,7 @@ export function StatsSection() {
               className="flex flex-col items-center justify-center py-10 px-6 text-center"
               style={{ background: "rgba(14,14,18,0.8)", backdropFilter: "blur(12px)" }}
             >
-              <div className="text-4xl sm:text-5xl font-black mb-2 gradient-red" style={{ fontFamily: "'Outfit', sans-serif" }}>
+              <div className="text-4xl sm:text-5xl font-black mb-2 gradient-red" style={{ fontFamily: "'Quadrillion', sans-serif" }}>
                 {stat.prefix}
                 <CountUp
                   from={0}

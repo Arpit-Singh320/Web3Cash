@@ -171,7 +171,7 @@ export function LiveQuestFeed() {
                         </div>
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="text-xl font-black text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>{quest.reward}</p>
+                        <p className="text-xl font-black text-white" style={{ fontFamily: "'Quadrillion', sans-serif" }}>{quest.reward}</p>
                         <p className="text-xs text-zinc-500">USDC</p>
                       </div>
                     </div>

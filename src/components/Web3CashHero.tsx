@@ -206,7 +206,7 @@ export function Web3CashHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35 }}
             className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[0.95] tracking-tight max-w-5xl mx-auto mb-6"
-            style={{ fontFamily: "'Outfit', sans-serif" }}
+            style={{ fontFamily: "'Quadrillion', sans-serif" }}
           >
             <span className="text-white">Earn Real Cash</span>
             <br />
@@ -290,7 +290,7 @@ export function Web3CashHero() {
           >
             {LIVE_STATS.map((stat, i) => (
               <div key={i} className="flex flex-col items-center py-6 px-8 border-r border-white/6 last:border-r-0">
-                <span className="text-2xl sm:text-3xl font-black text-white mb-1" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                <span className="text-2xl sm:text-3xl font-black text-white mb-1" style={{ fontFamily: "'Quadrillion', sans-serif" }}>
                   {stat.value}
                 </span>
                 <span className="text-xs text-zinc-500 font-medium uppercase tracking-wide">{stat.label}</span>

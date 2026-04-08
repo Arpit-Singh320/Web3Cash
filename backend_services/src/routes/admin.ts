@@ -89,7 +89,7 @@ export const adminRoutes: FastifyPluginAsync = async (app) => {
 
       if (owner) {
         await createNotification(
-          tx as any,
+          tx,
           owner.userId,
           'PROJECT_APPROVED',
           body.approved ? 'Project approved' : 'Project rejected',
@@ -153,7 +153,7 @@ export const adminRoutes: FastifyPluginAsync = async (app) => {
       });
 
       await createNotification(
-        tx as any,
+        tx,
         completion.userId,
         'QUEST_REJECTED',
         'Quest rejected in review',
@@ -214,7 +214,7 @@ export const adminRoutes: FastifyPluginAsync = async (app) => {
         });
 
         await createNotification(
-          tx as any,
+          tx,
           withdrawal.userId,
           'WITHDRAWAL_COMPLETED',
           'Withdrawal completed',
@@ -243,7 +243,7 @@ export const adminRoutes: FastifyPluginAsync = async (app) => {
       });
 
       await createNotification(
-        tx as any,
+        tx,
         withdrawal.userId,
         'WITHDRAWAL_REJECTED',
         'Withdrawal rejected',

@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Quadrillion';
+  src: url('/fonts/QuadrillionSb.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Quadrillion';
+  src: url('/fonts/QuadrillionSbIt.otf') format('opentype');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --red: #DC2626;
   --red-bright: #EF4444;
@@ -144,6 +160,6 @@ a { text-decoration: none; }
 
 /* Headings font */
 h1, h2, h3, h4, h5 {
-  font-family: 'Outfit', sans-serif;
-  letter-spacing: -0.02em;
+  font-family: 'Quadrillion', 'Inter', sans-serif;
+  letter-spacing: -0.01em;
 }
