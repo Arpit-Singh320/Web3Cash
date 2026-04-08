@@ -97,8 +97,9 @@ const finalizeVerification = async (
     grossReward,
     completionId: completion.id,
   });
-  const subscriptionBonus = roundMoney((grossReward - referral.level1Amount - referral.level2Amount) * tierBenefits(userTier).multiplier);
-  const netReward = roundMoney(grossReward - referral.level1Amount - referral.level2Amount + subscriptionBonus);
+  const baseUserReward = roundMoney(grossReward - referral.level1Amount - referral.level2Amount);
+  const subscriptionBonus = roundMoney(baseUserReward * tierBenefits(userTier).multiplier);
+  const netReward = roundMoney(baseUserReward + subscriptionBonus);
   const platformCharge = roundMoney(grossReward + grossReward * (completion.quest.campaign.platformFeeBps / 10000));
 
   if (decimalToNumber(completion.quest.campaign.remainingUsdc) < platformCharge) {
@@ -107,7 +108,7 @@ const finalizeVerification = async (
 
   await creditUserBalance(tx, {
     userId: completion.userId,
-    amount: netReward,
+    amount: baseUserReward,
     type: LedgerEntryType.QUEST_REWARD,
     referenceType: 'quest_completion',
     referenceId: completion.id,
@@ -179,7 +180,7 @@ const finalizeVerification = async (
   });
 
   await createNotification(
-    tx as unknown as PrismaClient,
+    tx,
     completion.userId,
     'QUEST_VERIFIED',
     'Quest verified',
@@ -233,7 +234,7 @@ export const verifyCompletionSubmission = async (
     });
 
     await createNotification(
-      tx as unknown as PrismaClient,
+      tx,
       completion.userId,
       'QUEST_REJECTED',
       'Quest rejected',
@@ -274,7 +275,7 @@ export const verifyCompletionSubmission = async (
     });
 
     await createNotification(
-      tx as unknown as PrismaClient,
+      tx,
       completion.userId,
       'QUEST_REJECTED',
       'Quest rejected',

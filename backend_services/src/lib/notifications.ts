@@ -1,7 +1,7 @@
-import { NotificationType, PrismaClient } from '@prisma/client';
+import { NotificationType, Prisma, PrismaClient } from '@prisma/client';
 
 export const createNotification = async (
-  prisma: PrismaClient,
+  prisma: PrismaClient | Prisma.TransactionClient,
   userId: string,
   type: NotificationType,
   title: string,
@@ -14,6 +14,6 @@ export const createNotification = async (
       type,
       title,
       body,
-      data: data === undefined ? undefined : (data as object),
+      data: data === undefined ? undefined : (data as Prisma.InputJsonValue),
     },
   });

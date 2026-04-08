@@ -1,7 +1,7 @@
-import { PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
 import { randomCode, slugify } from './codes';
 
-export const generateUniqueReferralCode = async (prisma: PrismaClient): Promise<string> => {
+export const generateUniqueReferralCode = async (prisma: PrismaClient | Prisma.TransactionClient): Promise<string> => {
   while (true) {
     const referralCode = randomCode('W3C-');
     const existing = await prisma.user.findUnique({ where: { referralCode } });
@@ -12,7 +12,7 @@ export const generateUniqueReferralCode = async (prisma: PrismaClient): Promise<
   }
 };
 
-export const generateUniqueSlug = async (prisma: PrismaClient, value: string): Promise<string> => {
+export const generateUniqueSlug = async (prisma: PrismaClient | Prisma.TransactionClient, value: string): Promise<string> => {
   const base = slugify(value) || 'project';
   let candidate = base;
   let suffix = 1;

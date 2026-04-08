@@ -29,7 +29,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
     }
 
     const user = await prisma.$transaction(async (tx) => {
-      const referralCode = await generateUniqueReferralCode(prisma);
+      const referralCode = await generateUniqueReferralCode(tx);
       const createdUser = await tx.user.create({
         data: {
           email: body.email,

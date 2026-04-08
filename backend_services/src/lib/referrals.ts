@@ -131,7 +131,7 @@ export const rewardReferralChain = async (
     });
 
     await createNotification(
-      tx as unknown as PrismaClient,
+      tx,
       user.referredById,
       'REFERRAL_EARNED',
       'Referral reward earned',
@@ -175,7 +175,7 @@ export const rewardReferralChain = async (
       });
 
       await createNotification(
-        tx as unknown as PrismaClient,
+        tx,
         user.referredBy.referredById,
         'REFERRAL_EARNED',
         'Referral reward earned',
